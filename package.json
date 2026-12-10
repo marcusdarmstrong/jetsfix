@@ -20,20 +20,20 @@
     "migrate:verify-urls": "node migration/verify-urls.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.1",
-    "@astrojs/react": "^7.0.0",
-    "@emdash-cms/cloudflare": "^1.4.0",
-    "astro": "^7.3.2",
-    "emdash": "^1.4.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/react": "^7.1.10",
+    "@emdash-cms/cloudflare": "^1.7.1",
+    "astro": "^7.5.0",
+    "emdash": "^1.7.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@cloudflare/workers-types": "^5.20260820.1",
-    "@emdash-cms/gutenberg-to-portable-text": "^1.4.0",
-    "parse5": "^7.3.0",
-    "wrangler": "^4.125.0"
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "@emdash-cms/gutenberg-to-portable-text": "^1.7.1",
+    "parse5": "^8.1.1",
+    "wrangler": "^4.173.0"
   },
   "engines": {
     "node": ">=24"
