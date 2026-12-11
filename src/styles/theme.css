@@ -32,3 +32,40 @@
 
 :root {
 }
+
+/*
+  Opaque sticky header. The template's header is 82% opaque and relies on
+  backdrop-filter to blur what scrolls under it, but the CSS minifier keeps
+  only -webkit-backdrop-filter, so outside Safari there is no blur and post
+  text reads straight through the nav.
+
+  The template rule is a scoped (unlayered) style in Base.astro with
+  specificity 0,2,0, so this needs 0,2,1 to win.
+*/
+:root header.site-header {
+	background: var(--color-bg);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+/*
+  Disqus's iframe document doesn't declare a color-scheme, so it is light.
+  When the iframe element's scheme differs (the page in dark mode), browsers
+  paint an opaque white canvas behind it — a white frame around the
+  comments. Matching the scheme keeps the canvas transparent; Disqus picks
+  its own light or dark palette from the page background.
+*/
+#disqus_thread iframe {
+	color-scheme: light;
+}
+
+/*
+  Disqus's "N new comments above" bar is a position: fixed iframe pinned
+  with an inline `top: 0 !important`, which puts it under the sticky
+  header. Inline !important can't be overridden from a stylesheet, but
+  margin isn't set inline, so push it down by the header's measured height
+  (--header-height is kept current by a script in Base.astro).
+*/
+#disqus_thread #indicator-north {
+	margin-top: var(--header-height, var(--nav-height)) !important;
+}

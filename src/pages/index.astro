@@ -28,14 +28,9 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const visiblePosts = posts.slice(0, POSTS_PER_PAGE);
 const hasMorePosts = posts.length > POSTS_PER_PAGE;
 
-// Find the first post with a featured image for the hero
-const featuredPost = visiblePosts.find((p) => p.data.featured_image);
-const featuredIndex = featuredPost ? visiblePosts.indexOf(featuredPost) : -1;
-
-// Get remaining posts (exclude featured if found, limit to 6 for grid)
-const gridPosts = visiblePosts
-	.filter((_, i) => i !== featuredIndex)
-	.slice(0, 6);
+// The newest post leads, in the large feature card, whether or not it has a
+// featured image (PostCard falls back to the first image in its body).
+const [featuredPost, ...gridPosts] = visiblePosts;
 
 // Single batched query for tags across the featured post + grid posts.
 // Avoids the N+1 pattern of calling getEntryTerms() per entry.
@@ -180,7 +175,8 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.55)),
 			var(--hero-image) center / cover no-repeat;
 		color: #fff;
-		padding-block: clamp(4rem, 14vw, 9rem);
+		/* Shorter than Casper's cover, so the newest post is above the fold. */
+		padding-block: clamp(2.5rem, 6vw, 4.5rem);
 	}
 
 	.home-hero :global(.intro__title),

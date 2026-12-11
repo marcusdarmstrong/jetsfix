@@ -2,7 +2,7 @@
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import Byline from "./Byline.astro";
-import { autoExcerpt } from "../utils/brand";
+import { autoExcerpt, leadImage } from "../utils/brand";
 import { legacyPostUrl } from "../utils/hosts";
 import { formatDate } from "../utils/locale";
 import { formatReadingTime, getReadingTime } from "../utils/reading-time";
@@ -35,6 +35,12 @@ const bylines = post.data.bylines ?? [];
 const visibleTags = tags.slice(0, variant === "card" ? 2 : 3);
 // Ghost showed the first ~33 words when a post had no custom excerpt.
 const excerpt = post.data.excerpt || autoExcerpt(post.data.content);
+// The feature card always gets a picture: the featured image, or else the
+// first image in the post's body.
+const bodyImage =
+	variant === "feature" && !post.data.featured_image
+		? leadImage(post.data.content)
+		: undefined;
 
 const sizes = {
 	card: "(min-width: 1080px) 360px, (min-width: 700px) 45vw, 100vw",
@@ -44,7 +50,11 @@ const sizes = {
 ---
 
 <article
-	class:list={["post", `post--${variant}`, !post.data.featured_image && "post--no-media"]}
+	class:list={[
+		"post",
+		`post--${variant}`,
+		!post.data.featured_image && !bodyImage && "post--no-media",
+	]}
 >
 	{
 		/* No image, no media slot: a grey placeholder on nearly every imported
@@ -56,6 +66,20 @@ const sizes = {
 						image={post.data.featured_image}
 						sizes={sizes}
 						priority={priority}
+					/>
+				</div>
+			</a>
+		)
+	}
+	{
+		bodyImage && (
+			<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
+				<div class="post__image">
+					<img
+						src={bodyImage.src}
+						alt=""
+						loading={priority ? "eager" : "lazy"}
+						decoding="async"
 					/>
 				</div>
 			</a>
@@ -110,11 +134,13 @@ const sizes = {
 						max={variant === "card" ? 1 : 2}
 						size={variant === "feature" ? "sm" : "xs"}
 					/>
-					{/* Disqus count.js (Base.astro) fills in "N Comments"; the thread
-					    is keyed by the old Ghost URL. */}
+					{/* Disqus count.js (Base.astro) fills in "N Comments" for
+					    .disqus-comment-count, using data-disqus-url: the thread is
+					    keyed by the old Ghost URL. Not "#disqus_thread": count.js
+					    would then look up the link's own (new-host) URL instead. */}
 					<a
-						href={`${href}#disqus_thread`}
-						class="post__comments"
+						href={`${href}#comments`}
+						class="post__comments disqus-comment-count"
 						data-disqus-url={legacyPostUrl(post.id)}
 					>
 						Comments

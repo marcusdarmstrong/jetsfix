@@ -118,12 +118,13 @@ const year = new Date().getFullYear();
 		<EmDashHead page={pageCtx} />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<meta name="twitter:site" content={`@${TWITTER_HANDLE}`} />
-		<!-- Disqus comment counts for "#disqus_thread" links (see PostCard). -->
+		<!-- Disqus comment counts for .disqus-comment-count links (see
+		     PostCard). Deferred: count.js scans the page once, when it runs. -->
 		<script
 			is:inline
 			id="dsq-count-scr"
 			src="https://jetsfix.disqus.com/count.js"
-			async
+			defer
 		></script>
 		<link
 			rel="alternate"
