@@ -47,6 +47,17 @@ Ghost served `http://www.jetsfix.com/:slug/`. The new site keeps every path:
 
 `migration/verify-urls.mjs` proves this before cutover (see below).
 
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com/) (`renovate.json`) opens grouped
+PRs weekly (Monday morning, Eastern), waiting 3 days after each npm
+release: EmDash, Astro, React, Cloudflare tooling, GitHub Actions and Node
+each update as one PR; lockfile maintenance runs monthly. Nothing
+automerges: merging to `main` deploys, and an EmDash upgrade migrates the
+production database on its first request (its PRs say so). A Node bump
+also needs the `NODE_VERSION` build variable in Workers Builds changed to
+match. Pending updates are listed on the "Dependency Dashboard" issue.
+
 ## Local development
 
 ```bash
