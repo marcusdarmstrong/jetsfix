@@ -35,12 +35,9 @@
       "matchManagers": ["github-actions"]
     },
     {
-      "description": "Node is pinned in .node-version, the workflows, package.json engines, and the NODE_VERSION build variable in Workers Builds, which Renovate can't see.",
+      "description": "Node is pinned in .node-version (which Workers Builds reads), the workflows' setup-node, and package.json engines; one PR keeps them together.",
       "groupName": "Node.js",
-      "matchDepNames": ["node"],
-      "prBodyNotes": [
-        "Also set the `NODE_VERSION` build variable in Cloudflare (Workers Builds settings for the `jetsfix` Worker) to match before merging."
-      ]
+      "matchDepNames": ["node"]
     }
   ]
 }

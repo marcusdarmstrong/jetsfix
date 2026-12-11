@@ -54,9 +54,8 @@ PRs weekly (Monday morning, Eastern), waiting 3 days after each npm
 release: EmDash, Astro, React, Cloudflare tooling, GitHub Actions and Node
 each update as one PR; lockfile maintenance runs monthly. Nothing
 automerges: merging to `main` deploys, and an EmDash upgrade migrates the
-production database on its first request (its PRs say so). A Node bump
-also needs the `NODE_VERSION` build variable in Workers Builds changed to
-match. Pending updates are listed on the "Dependency Dashboard" issue.
+production database on its first request (its PRs say so). Pending
+updates are listed on the "Dependency Dashboard" issue.
 
 ## Local development
 
@@ -97,9 +96,11 @@ backup. All Cloudflare resources are provisioned by hand and pinned by ID in
 
 4. **Workers Builds** on the `jetsfix` Worker: repo
    `marcusdarmstrong/jetsfix`, production branch `main`, build command
-   `npm run build`, deploy command `npx wrangler deploy`, non-production
-   branch builds **off** (they would share the real D1 database), build
-   variable `NODE_VERSION=24` (also in `.node-version`).
+   `npm run build`, deploy command `npx wrangler deploy`. Non-production
+   branch builds are on: each PR gets a preview, which uses the
+   *production* D1 database, sessions and media (`previews` in
+   `wrangler.jsonc`). Node comes from `.node-version`; no build variable
+   is needed.
 5. **Worker secret** `EMDASH_ENCRYPTION_KEY` (Worker → Settings → Variables
    and Secrets, type Secret), from `npx emdash secrets generate`. Keep a copy
    in your password manager. Deploys never remove secrets.
