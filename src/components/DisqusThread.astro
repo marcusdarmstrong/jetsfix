@@ -21,7 +21,7 @@ const { slug } = Astro.props;
 const pageUrl = legacyPostUrl(slug);
 ---
 
-<section class="post-comments" aria-label="Comments">
+<section id="comments" class="post-comments" aria-label="Comments">
 	<div id="disqus_thread"></div>
 	<script is:inline define:vars={{ pageUrl, shortname: DISQUS_SHORTNAME }}>
 		window.disqus_config = function () {

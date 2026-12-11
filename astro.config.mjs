@@ -16,6 +16,9 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			// No editor toolbar on public pages: it sat over the post and the
+			// Disqus thread. Editing happens in the admin.
+			toolbar: false,
 		}),
 	],
 	fonts: [

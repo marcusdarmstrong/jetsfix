@@ -60,3 +60,24 @@ export function autoExcerpt(content: unknown, words = 33): string {
 	}
 	return out.join(" ");
 }
+
+/**
+ * The first image in a post's body, for a post with no featured image (none
+ * of the imported ones have one; most open with a GIF or photo). Imported
+ * images are hotlinks, so this is a plain URL, not an EmDash media object.
+ */
+export function leadImage(content: unknown): { src: string; alt: string } | undefined {
+	if (!Array.isArray(content)) return undefined;
+	for (const block of content as Array<{
+		_type?: string;
+		alt?: unknown;
+		asset?: { url?: unknown };
+	}>) {
+		if (block?._type !== "image") continue;
+		const src = block.asset?.url;
+		if (typeof src === "string" && /^https?:\/\//.test(src)) {
+			return { src, alt: typeof block.alt === "string" ? block.alt : "" };
+		}
+	}
+	return undefined;
+}
