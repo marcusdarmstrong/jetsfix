@@ -16,7 +16,8 @@ runbook. Rules that override the generic template guidance below:
 - Hosts live in `src/utils/hosts.ts`: production (`www.jetsfix.com`) and the
   noindexed preview (`www.jetsfix-preview.com`); bare domains and http 301
   to `https://www.<domain>` (`src/middleware.ts`).
-- No ads for now (README "Deliberately not carried over").
+- Ads are AdSense units placed explicitly with `AdSlot.astro`, production
+  host only (README "Ads"). Don't add Auto ads or scatter units.
 - Content lives in D1, not git. Schema changes go in `seed/seed.json` *and*
   must be applied to the live site (admin or `npx emdash schema ...`) — the
   seed only applies to an empty database.

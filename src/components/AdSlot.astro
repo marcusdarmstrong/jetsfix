@@ -1,0 +1,88 @@
+---
+/**
+ * One labelled AdSense unit. On production it renders the ad and queues it
+ * with adsbygoogle (the loader is in Base.astro's <head>); elsewhere it
+ * renders a placeholder of a typical ad's size, so the layout can be
+ * reviewed on the preview and locally.
+ *
+ * A unit AdSense can't fill collapses to nothing. It is collapsed to zero
+ * height rather than display: none, because AdSense measures the slot's
+ * width before filling it and gives up on a zero-width slot.
+ */
+import { ADSENSE_CLIENT, ADSENSE_SLOT, adsEnabled } from "../utils/ads";
+
+const live = adsEnabled(Astro.url);
+---
+
+<aside class:list={["ad", live ? "ad--live" : "ad--placeholder"]} aria-label="Advertisement">
+	<span class="ad__label" aria-hidden="true">Advertisement</span>
+	{
+		live ? (
+			<>
+				<ins
+					class="adsbygoogle ad__unit"
+					style="display:block"
+					data-ad-client={ADSENSE_CLIENT}
+					data-ad-slot={ADSENSE_SLOT}
+					data-ad-format="auto"
+					data-full-width-responsive="true"
+				/>
+				<script is:inline>
+					(window.adsbygoogle = window.adsbygoogle || []).push({});
+				</script>
+			</>
+		) : (
+			<div class="ad__unit ad__stand-in" aria-hidden="true">
+				Ad
+			</div>
+		)
+	}
+</aside>
+
+<style>
+	.ad {
+		display: grid;
+		gap: var(--spacing-2);
+		/* Top only: whatever follows (share row, section padding) spaces it below. */
+		margin-block-start: var(--spacing-10);
+		padding-block-start: var(--spacing-3);
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.ad__label {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.ad__unit {
+		width: 100%;
+	}
+
+	/* Nothing to show (yet, or at all): take no space. */
+	.ad--live:not(:has(.adsbygoogle[data-ad-status="filled"])) {
+		height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+	}
+
+	.ad__stand-in {
+		display: grid;
+		place-items: center;
+		min-height: 250px;
+		border: 1px dashed var(--color-border-strong);
+		border-radius: var(--radius-lg);
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+	}
+
+	@media (min-width: 720px) {
+		.ad__stand-in {
+			min-height: 90px;
+		}
+	}
+</style>

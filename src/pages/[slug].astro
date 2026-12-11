@@ -10,6 +10,7 @@ import {
 import { Image, PortableText } from "emdash/ui";
 import LegacyHtmlBlock from "../components/LegacyHtmlBlock.astro";
 import DisqusThread from "../components/DisqusThread.astro";
+import AdSlot from "../components/AdSlot.astro";
 import { TWITTER_HANDLE } from "../utils/brand";
 import Base from "../layouts/Base.astro";
 import Byline from "../components/Byline.astro";
@@ -249,6 +250,7 @@ const publishDate = publishedAt ? formatDate(publishedAt, "long") : null;
 							components={{ type: { htmlBlock: LegacyHtmlBlock } }}
 						/>
 					</div>
+					<AdSlot />
 					<section class="post-share" aria-label="Share this post">
 						<h2 class="eyebrow">Share this post</h2>
 						<a

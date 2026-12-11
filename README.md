@@ -234,16 +234,34 @@ converted result; the last run lost 0 of 2.3M words.
   into the real threads; if Disqus "Trusted Domains" is set, add the preview
   domain there.
 - **favicon.ico.**
+- **Google AdSense** — same publisher (`ca-pub-2040733818040624`) and
+  responsive unit (`7545322418`), and `public/ads.txt`. See [Ads](#ads).
+
+## Ads
+
+The site picks where ads go; Google doesn't. Each placement is an
+`AdSlot` (`src/components/AdSlot.astro`), labelled "Advertisement":
+
+- **Posts:** one, after the body and before Share and the comments.
+- **Homepage:** one, under the featured (newest) post.
+
+The AdSense loader goes into `<head>` on production (`www.jetsfix.com`)
+only; the preview and localhost show a dashed placeholder where each ad
+would be. A unit AdSense doesn't fill takes no space. Config is in
+`src/utils/ads.ts`.
+
+**In the AdSense dashboard, keep Auto ads off for jetsfix.com** (Ads → By
+site). Auto ads put Google-chosen ads anywhere on the page, on top of these
+slots. The Ghost site most likely relied on them: its three per-post slots
+shared a single `adsbygoogle.push()` in `<head>`, so at most one of them
+was ever filled.
+
+Visitors from the EEA, UK and Switzerland need a Google-certified consent
+message for personalised ads. AdSense's own (Privacy & messaging → European
+regulations) works with no code change.
 
 ## Deliberately not carried over (yet)
 
-- **Google AdSense.** On hold while Patreon is considered instead. To restore:
-  publisher `ca-pub-2040733818040624`, responsive slot `7545322418`, placed
-  three times per post (top of the article, after the body, after the
-  article), the loader script in `<head>` on production hosts only, and
-  `public/ads.txt` containing
-  `google.com, pub-2040733818040624, DIRECT, f08c47fec0942fa0`.
-  The live site still serves its ads.txt until cutover.
 - **Google Analytics `UA-98650382-1`.** Universal Analytics stopped
   processing data in July 2023, so this tag records nothing. Cloudflare Web
   Analytics (free, cookie-less) can be switched on for the zone instead.
