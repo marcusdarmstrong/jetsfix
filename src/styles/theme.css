@@ -49,14 +49,13 @@
 }
 
 /*
-  Disqus's iframe document doesn't declare a color-scheme, so it is light.
-  When the iframe element's scheme differs (the page in dark mode), browsers
-  paint an opaque white canvas behind it — a white frame around the
-  comments. Matching the scheme keeps the canvas transparent; Disqus picks
-  its own light or dark palette from the page background.
+  No focus ring around Disqus's iframes. Firefox matches :focus-visible on
+  an iframe while focus is inside it, so clicking into the thread drew the
+  site's outline (--color-brand: near-white in dark mode) around the whole
+  comments box. Disqus shows focus on its own fields.
 */
-#disqus_thread iframe {
-	color-scheme: light;
+#disqus_thread iframe:focus-visible {
+	outline: none;
 }
 
 /*
