@@ -242,7 +242,11 @@ converted result; the last run lost 0 of 2.3M words.
 The site picks where ads go; Google doesn't. Each placement is an
 `AdSlot` (`src/components/AdSlot.astro`), labelled "Advertisement":
 
-- **Posts:** one, after the body and before Share and the comments.
+- **Posts:** one after the body, before Share and the comments; and on
+  desktop (≥1100px) a 160×600 in the left meta rail, under Author /
+  Published / Reading time, that sticks below the header while you read.
+  A unit is only requested if it's visible when the page loads, so narrow
+  screens (where the rail is hidden) don't request the rail ad.
 - **Homepage:** one, under the featured (newest) post.
 
 The AdSense loader goes into `<head>` on production (`www.jetsfix.com`)

@@ -241,6 +241,9 @@ const publishDate = publishedAt ? formatDate(publishedAt, "long") : null;
 							<dd>{readingTime} min</dd>
 						</div>
 					</dl>
+					<div class="post-meta__ad">
+						<AdSlot size="skyscraper" />
+					</div>
 				</div>
 
 				<div class="post-main">
@@ -463,10 +466,17 @@ const publishDate = publishedAt ? formatDate(publishedAt, "long") : null;
 			gap: var(--spacing-10) clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
 		}
 
+		/* The rail runs the full height of the post; the facts scroll away
+		   and the skyscraper ad sticks under the header (facts + a 600px ad
+		   are taller than most laptop screens, so they can't both stick). */
 		.post-meta {
 			display: block;
+			align-self: stretch;
+		}
+
+		.post-meta__ad {
 			position: sticky;
-			top: calc(var(--nav-height) + var(--spacing-8));
+			top: calc(var(--header-height, var(--nav-height)) + var(--spacing-6));
 		}
 
 		.post-main {

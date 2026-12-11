@@ -5,30 +5,56 @@
  * renders a placeholder of a typical ad's size, so the layout can be
  * reviewed on the preview and locally.
  *
- * A unit AdSense can't fill collapses to nothing. It is collapsed to zero
+ * size="responsive" (default) fills the column's width; size="skyscraper"
+ * is a fixed 160×600 of the same unit, for the desktop meta rail.
+ *
+ * A unit is only requested if it has a width when the page loads, so a
+ * slot in a hidden column (the meta rail on narrow screens) never asks for
+ * an ad. A unit AdSense can't fill collapses to nothing. It is collapsed to zero
  * height rather than display: none, because AdSense measures the slot's
  * width before filling it and gives up on a zero-width slot.
  */
 import { ADSENSE_CLIENT, ADSENSE_SLOT, adsEnabled } from "../utils/ads";
 
+interface Props {
+	size?: "responsive" | "skyscraper";
+}
+
+const { size = "responsive" } = Astro.props;
 const live = adsEnabled(Astro.url);
+const skyscraper = size === "skyscraper";
 ---
 
-<aside class:list={["ad", live ? "ad--live" : "ad--placeholder"]} aria-label="Advertisement">
+<aside
+	class:list={["ad", `ad--${size}`, live ? "ad--live" : "ad--placeholder"]}
+	aria-label="Advertisement"
+>
 	<span class="ad__label" aria-hidden="true">Advertisement</span>
 	{
 		live ? (
 			<>
-				<ins
-					class="adsbygoogle ad__unit"
-					style="display:block"
-					data-ad-client={ADSENSE_CLIENT}
-					data-ad-slot={ADSENSE_SLOT}
-					data-ad-format="auto"
-					data-full-width-responsive="true"
-				/>
+				{skyscraper ? (
+					<ins
+						class="adsbygoogle ad__unit"
+						style="display:inline-block;width:160px;height:600px"
+						data-ad-client={ADSENSE_CLIENT}
+						data-ad-slot={ADSENSE_SLOT}
+					/>
+				) : (
+					<ins
+						class="adsbygoogle ad__unit"
+						style="display:block"
+						data-ad-client={ADSENSE_CLIENT}
+						data-ad-slot={ADSENSE_SLOT}
+						data-ad-format="auto"
+						data-full-width-responsive="true"
+					/>
+				)}
 				<script is:inline>
-					(window.adsbygoogle = window.adsbygoogle || []).push({});
+					(function (unit) {
+						if (!unit || !unit.offsetWidth) return;
+						(window.adsbygoogle = window.adsbygoogle || []).push({});
+					})(document.currentScript.previousElementSibling);
 				</script>
 			</>
 		) : (
@@ -81,8 +107,16 @@ const live = adsEnabled(Astro.url);
 	}
 
 	@media (min-width: 720px) {
-		.ad__stand-in {
+		.ad--responsive .ad__stand-in {
 			min-height: 90px;
 		}
+	}
+
+	.ad--skyscraper .ad__unit {
+		width: 160px;
+	}
+
+	.ad--skyscraper .ad__stand-in {
+		height: 600px;
 	}
 </style>
