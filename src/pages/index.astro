@@ -6,6 +6,7 @@ import {
 } from "emdash";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
+import AdSlot from "../components/AdSlot.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { HERO_IMAGE } from "../utils/brand";
 
@@ -119,6 +120,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 								headingLevel={2}
 								priority
 							/>
+							<AdSlot />
 						</div>
 					</section>
 				)}

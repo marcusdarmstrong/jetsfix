@@ -11,6 +11,8 @@
 	"routes": [
 		{ "pattern": "www.jetsfix-preview.com", "custom_domain": true },
 		{ "pattern": "jetsfix-preview.com", "custom_domain": true },
+		// The preview under jetsfix.com, where AdSense serves (test) ads.
+		{ "pattern": "preview.jetsfix.com", "custom_domain": true },
 	],
 	"vars": {
 		// Passkeys are bound to this origin; set before running the setup wizard.

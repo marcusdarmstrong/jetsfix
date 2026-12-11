@@ -1,6 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 
-import { canonicalRedirect, siteFor } from "./utils/hosts";
+import { adsEnabled } from "./utils/ads";
+import { ADS_PREVIEW, PREVIEW, canonicalRedirect, siteFor } from "./utils/hosts";
 
 /**
  * Host policy (see src/utils/hosts.ts).
@@ -24,8 +25,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
 	if (site?.indexable) return next();
 
+	// The ads preview is for viewing; sign in and edit on the main preview,
+	// whose origin the passkeys belong to.
+	if (site === ADS_PREVIEW && url.pathname.startsWith("/_emdash/admin")) {
+		return context.redirect(`https://${PREVIEW.canonical}${url.pathname}${url.search}`, 302);
+	}
+
 	if (url.pathname === "/robots.txt") {
-		return new Response("User-agent: *\nDisallow: /\n", {
+		// Where ads run, let AdSense's crawler read pages to match ads; it
+		// doesn't index them. Everything else stays out.
+		const adsBot = adsEnabled(url) ? "User-agent: Mediapartners-Google\nAllow: /\n\n" : "";
+		return new Response(`${adsBot}User-agent: *\nDisallow: /\n`, {
 			headers: { "Content-Type": "text/plain; charset=utf-8" },
 		});
 	}
