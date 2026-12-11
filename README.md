@@ -179,8 +179,9 @@ fully moved, so rollback is "point DNS back".
    edits to those posts). Deleted Ghost posts are not removed. Re-run
    `verify-urls` with the live sitemap.
 4. **Switch the Worker to production** (PR to `main`):
-   - `routes`: replace the two preview hosts with `www.jetsfix.com` and
-     `jetsfix.com`, both `custom_domain: true`
+   - `routes`: replace the two jetsfix-preview.com hosts with
+     `www.jetsfix.com` and `jetsfix.com`, both `custom_domain: true`
+     (`preview.jetsfix.com` can stay or go)
    - `vars.EMDASH_SITE_URL`: `https://www.jetsfix.com`
    - Workers Builds needs no change; the deploy picks up the new routes.
 
@@ -249,10 +250,19 @@ The site picks where ads go; Google doesn't. Each placement is an
   screens (where the rail is hidden) don't request the rail ad.
 - **Homepage:** one, under the featured (newest) post.
 
-The AdSense loader goes into `<head>` on production (`www.jetsfix.com`)
-only; the preview and localhost show a dashed placeholder where each ad
-would be. A unit AdSense doesn't fill takes no space. Config is in
-`src/utils/ads.ts`.
+AdSense only serves on sites approved in the account, so ads run on
+production (`www.jetsfix.com`) and on **`preview.jetsfix.com`**: the same
+Worker and content as the preview, under the approved domain, with **test
+ads** (`data-adtest="on"`, not counted or paid — don't click real ads on
+your own site). `www.jetsfix-preview.com`, Workers Builds previews
+(`*.workers.dev`) and localhost can't serve ads; they show a dashed
+placeholder where each ad would be. A unit AdSense doesn't fill takes no
+space. Config is in `src/utils/ads.ts`.
+
+`preview.jetsfix.com` is noindexed like the other preview; its
+`robots.txt` admits only AdSense's crawler (`Mediapartners-Google`, which
+doesn't index). Its `/_emdash/admin` redirects to `www.jetsfix-preview.com`,
+whose origin the passkeys are bound to.
 
 **In the AdSense dashboard, keep Auto ads off for jetsfix.com** (Ads → By
 site). Auto ads put Google-chosen ads anywhere on the page, on top of these

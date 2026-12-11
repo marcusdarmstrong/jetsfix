@@ -25,7 +25,19 @@ export const PREVIEW: Site = {
 	indexable: false,
 };
 
-const SITES = [PRODUCTION, PREVIEW];
+/**
+ * The preview again, under jetsfix.com, where AdSense will serve ads (it
+ * only serves on sites approved in the account, and jetsfix.com is one).
+ * Ads here are test ads. Not indexed; no apex alias. Admin lives on PREVIEW,
+ * whose origin the passkeys are bound to.
+ */
+export const ADS_PREVIEW: Site = {
+	canonical: "preview.jetsfix.com",
+	aliases: [],
+	indexable: false,
+};
+
+const SITES = [PRODUCTION, PREVIEW, ADS_PREVIEW];
 
 export function siteFor(hostname: string): Site | undefined {
 	return SITES.find((s) => s.canonical === hostname || s.aliases.includes(hostname));

@@ -46,3 +46,20 @@ test("auto excerpt joins spans within a block and truncates like Ghost", async (
 	assert.equal(autoExcerpt(pt, 3), "Welcome to JetsFix.com.…");
 	assert.equal(autoExcerpt(undefined), "");
 });
+
+test("the ads preview is its own https host, not an alias", () => {
+	assert.equal(r("http://preview.jetsfix.com/p/"), "https://preview.jetsfix.com/p/");
+	assert.equal(r("https://preview.jetsfix.com/p/"), null);
+	assert.equal(isProduction(new URL("https://preview.jetsfix.com/")), false);
+});
+
+test("ads: real on production, test ads on preview.jetsfix.com, none elsewhere", async () => {
+	const { adsEnabled, adTest } = await import("../src/utils/ads.ts");
+	const u = (s) => new URL(s);
+	assert.equal(adsEnabled(u("https://www.jetsfix.com/p/")), true);
+	assert.equal(adTest(u("https://www.jetsfix.com/p/")), false);
+	assert.equal(adsEnabled(u("https://preview.jetsfix.com/p/")), true);
+	assert.equal(adTest(u("https://preview.jetsfix.com/p/")), true);
+	assert.equal(adsEnabled(u("https://www.jetsfix-preview.com/p/")), false);
+	assert.equal(adsEnabled(u("http://localhost:4321/p/")), false);
+});

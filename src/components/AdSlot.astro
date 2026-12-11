@@ -14,7 +14,7 @@
  * height rather than display: none, because AdSense measures the slot's
  * width before filling it and gives up on a zero-width slot.
  */
-import { ADSENSE_CLIENT, ADSENSE_SLOT, adsEnabled } from "../utils/ads";
+import { ADSENSE_CLIENT, ADSENSE_SLOT, adTest, adsEnabled } from "../utils/ads";
 
 interface Props {
 	size?: "responsive" | "skyscraper";
@@ -23,6 +23,7 @@ interface Props {
 const { size = "responsive" } = Astro.props;
 const live = adsEnabled(Astro.url);
 const skyscraper = size === "skyscraper";
+const test = adTest(Astro.url) ? "on" : undefined;
 ---
 
 <aside
@@ -39,6 +40,7 @@ const skyscraper = size === "skyscraper";
 						style="display:inline-block;width:160px;height:600px"
 						data-ad-client={ADSENSE_CLIENT}
 						data-ad-slot={ADSENSE_SLOT}
+						data-adtest={test}
 					/>
 				) : (
 					<ins
@@ -46,6 +48,7 @@ const skyscraper = size === "skyscraper";
 						style="display:block"
 						data-ad-client={ADSENSE_CLIENT}
 						data-ad-slot={ADSENSE_SLOT}
+						data-adtest={test}
 						data-ad-format="auto"
 						data-full-width-responsive="true"
 					/>
