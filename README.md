@@ -191,14 +191,22 @@ fully moved, so rollback is "point DNS back".
    edits to those posts). Deleted Ghost posts are not removed. Re-run
    `verify-urls` with the live sitemap.
 4. **Switch the Worker to production** (PR to `main`):
-   - `routes`: replace the two jetsfix-preview.com hosts with
-     `www.jetsfix.com` and `jetsfix.com`, both `custom_domain: true`
-     (`preview.jetsfix.com` can stay or go)
+   - `routes`: add `www.jetsfix.com` and `jetsfix.com`, both
+     `custom_domain: true`. Keep `www.jetsfix-preview.com` until step 5.
    - `vars.EMDASH_SITE_URL`: `https://www.jetsfix.com`
    - Workers Builds needs no change; the deploy picks up the new routes.
 
-   Attaching the custom domains replaces the old A records and issues the
-   certificate (auto-renewing).
+   Attaching the custom domains replaces the old A records (non-interactive
+   wrangler overrides conflicting DNS records) and issues the certificate
+   (auto-renewing). Rollback is re-adding the proxied A records to
+   `104.196.124.191` after detaching the domains from the Worker.
+
+   **Passkeys stop working at this deploy:** they're bound to
+   `EMDASH_SITE_URL`, and there's no email provider for sign-in links.
+   Everyone must be signed in at `https://www.jetsfix-preview.com/_emdash/admin`
+   *before* the merge, then use Settings → General → **Continue on
+   www.jetsfix.com** (a 5-minute single-use link) and add a passkey there.
+   Once everyone has, drop the jetsfix-preview.com routes.
 5. **Verify** against production: `verify-urls` with
    `--base https://www.jetsfix.com`, and spot-check `http://www.jetsfix.com/<slug>/`
    and `http://jetsfix.com/<slug>/` 301 to `https://www.jetsfix.com/<slug>/`.
