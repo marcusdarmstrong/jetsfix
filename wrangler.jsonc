@@ -4,19 +4,22 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
-	// Preview phase: the editor evaluates EmDash here while Ghost keeps serving
-	// jetsfix.com. www is canonical; the bare domain 301s to it (middleware).
-	// At cutover, swap these (and EMDASH_SITE_URL) to www.jetsfix.com +
-	// jetsfix.com — see README "Cutover".
+	// Production. www is canonical; the bare domain 301s to it (middleware).
 	"routes": [
+		{ "pattern": "www.jetsfix.com", "custom_domain": true },
+		{ "pattern": "jetsfix.com", "custom_domain": true },
+		// The old preview, kept only so signed-in users can use the admin's
+		// "Continue on www.jetsfix.com" handover (passkeys are bound to
+		// EMDASH_SITE_URL). Remove once everyone has a www.jetsfix.com passkey.
 		{ "pattern": "www.jetsfix-preview.com", "custom_domain": true },
 		{ "pattern": "jetsfix-preview.com", "custom_domain": true },
 		// The preview under jetsfix.com, where AdSense serves (test) ads.
 		{ "pattern": "preview.jetsfix.com", "custom_domain": true },
 	],
 	"vars": {
-		// Passkeys are bound to this origin; set before running the setup wizard.
-		"EMDASH_SITE_URL": "https://www.jetsfix-preview.com",
+		// Passkeys are bound to this origin: changing it invalidates every
+		// passkey (move sessions with Settings → General → Continue on …).
+		"EMDASH_SITE_URL": "https://www.jetsfix.com",
 	},
 	// Resources are provisioned by hand and pinned by ID so deploys never
 	// create or look anything up.
