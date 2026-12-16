@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "America/New_York",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "EmDash ships its packages in lockstep. An upgrade runs core database migrations on the first request after deploy, and Workers Builds previews share the production database.",
+      "groupName": "EmDash",
+      "matchPackageNames": ["emdash", "@emdash-cms/**"],
+      "prBodyNotes": [
+        "⚠️ EmDash upgrade: core migrations run against the **production** D1 database on the first request after deploy — and on the first request to this PR's Workers Builds preview, which uses the production database too. Large migrations may need `npx emdash migrate` by hand; see README \"Database migrations\"."
+      ]
+    },
+    {
+      "groupName": "Astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+    {
+      "groupName": "React",
+      "matchPackageNames": ["react", "react-dom"]
+    },
+    {
+      "description": "@cloudflare/workers-types publishes almost daily; keep it to the weekly run with wrangler.",
+      "groupName": "Cloudflare tooling",
+      "matchPackageNames": ["wrangler", "@cloudflare/workers-types"]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "description": "Node is pinned in .node-version (which Workers Builds reads), the workflows' setup-node, and package.json engines; one PR keeps them together.",
+      "groupName": "Node.js",
+      "matchDepNames": ["node"]
+    }
+  ]
+}
