@@ -40,6 +40,10 @@
 			"bucket_name": "jetsfix-media",
 		},
 	],
+	// Cloudflare Email Sending, for EmDash's sign-in and recovery emails
+	// (cloudflareEmail() in astro.config.mjs). jetsfix.com is onboarded
+	// for sending; no destination restriction, so any user can be emailed.
+	"send_email": [{ "name": "EMAIL" }],
 	// PR builds (`wrangler preview`) don't inherit production bindings. By
 	// choice, Previews use the *production* database, sessions and media: a
 	// PR preview reads and writes real content, and a PR that upgrades EmDash
