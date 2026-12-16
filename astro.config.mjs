@@ -25,7 +25,7 @@ export default defineConfig({
 			// Cloudflare Email Sending (README "Email").
 			plugins: [
 				cloudflareEmail({
-					from: { email: "noreply@mail.jetsfix.com", name: "JetsFix" },
+					from: { email: "noreply@jetsfix.com", name: "JetsFix" },
 				}),
 			],
 		}),

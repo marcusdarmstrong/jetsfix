@@ -41,7 +41,7 @@
 		},
 	],
 	// Cloudflare Email Sending, for EmDash's sign-in and recovery emails
-	// (cloudflareEmail() in astro.config.mjs). mail.jetsfix.com is onboarded
+	// (cloudflareEmail() in astro.config.mjs). jetsfix.com is onboarded
 	// for sending; no destination restriction, so any user can be emailed.
 	"send_email": [{ "name": "EMAIL" }],
 	// PR builds (`wrangler preview`) don't inherit production bindings. By

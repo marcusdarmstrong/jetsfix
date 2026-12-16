@@ -137,9 +137,8 @@ Build first (`npm run build`) — the command reads `.emdash/migrations.json`.
 EmDash sends sign-in links, account recovery and invites through
 Cloudflare Email Sending (`cloudflareEmail()` in `astro.config.mjs`, the
 `EMAIL` `send_email` binding in `wrangler.jsonc`), from
-`noreply@mail.jetsfix.com`. The `mail.jetsfix.com` subdomain is onboarded
-for sending in the Cloudflare dashboard, which adds its SPF/DKIM records;
-the apex keeps no mail records. Passkeys are still the normal sign-in;
+`noreply@jetsfix.com`. `jetsfix.com` is onboarded for sending in the
+Cloudflare dashboard, which added its SPF, DKIM and MX records. Passkeys are still the normal sign-in;
 email is the way back in for someone without a passkey for this origin
 (login page "email link", or Users → *user* → Send recovery link). Admin →
 Settings → Email has a test send.
