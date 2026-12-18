@@ -16,6 +16,10 @@
 		// The preview under jetsfix.com, where AdSense serves (test) ads.
 		{ "pattern": "preview.jetsfix.com", "custom_domain": true },
 	],
+	// The embed host (src/utils/embed-host.ts): HTML blocks with scripts are
+	// framed from this Worker's workers.dev hostname, a separate site from
+	// jetsfix.com. The middleware serves only those documents there.
+	"workers_dev": true,
 	"vars": {
 		// Passkeys are bound to this origin: changing it invalidates every
 		// passkey (move sessions with Settings → General → Continue on …).

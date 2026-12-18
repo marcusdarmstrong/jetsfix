@@ -257,6 +257,28 @@ own converter, after pulling out embeds that converter would drop:
 `migration/check-text.mjs` compares the words in every Ghost post with the
 converted result; the last run lost 0 of 2.3M words.
 
+## HTML blocks with scripts (embed host)
+
+EmDash runs an HTML block that has scripts (an "isolated" block) in a
+sandboxed frame with no origin. Third-party widgets can't work there: the
+sandbox also strips the origin from the frames they open, so X's tweet frame,
+for one, is refused its own data (CORS) and readers get a bare blockquote.
+
+So posts frame each such block from this Worker's **workers.dev** hostname
+instead (`EMBED_HOST` in `src/utils/embed-host.ts`), at
+`/html-block/<slug>/<block key>?v=<content hash>`. workers.dev is on the
+Public Suffix List, so that host is a different *site* from jetsfix.com: the
+block's scripts run with a real origin, so embeds work, but can't reach
+jetsfix.com's pages, cookies or admin. On that host the Worker serves only
+these documents and `robots.txt`, checked in `src/worker.ts` before EmDash's
+middleware (which would otherwise answer `/_emdash/*` there), and never sets
+a cookie. Pages that have no embed host (draft previews, PR previews) keep
+EmDash's sandbox. Locally, pages on `localhost:<port>` frame embeds from
+`127.0.0.1:<port>`; run `astro preview --host 0.0.0.0` so both resolve.
+
+Don't serve `/html-block/` on a jetsfix.com host, and don't make the embed
+host a subdomain of jetsfix.com: either would run author scripts as the site.
+
 ## Carried over from the Ghost theme
 
 - **Disqus comments** (shortname `jetsfix`). The old theme keyed threads by

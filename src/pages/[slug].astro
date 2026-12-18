@@ -18,6 +18,7 @@ import PostCard from "../components/PostCard.astro";
 import { formatDate } from "../utils/locale";
 import { getReadingTime } from "../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { setEmbedContext } from "../utils/embed-host";
 import "../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -26,11 +27,14 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+const { entry: post, cacheHint, isPreview } = await getEmDashEntry("posts", slug);
 
 if (!post) {
 	return Astro.rewrite("/404");
 }
+
+// Lets the post's HTML blocks frame themselves from the embed host.
+setEmbedContext(Astro.locals, { slug, isPreview });
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
