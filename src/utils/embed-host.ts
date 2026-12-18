@@ -21,8 +21,11 @@
  */
 import { PREVIEW, PRODUCTION, ADS_PREVIEW } from "./hosts.ts";
 
-/** This Worker's workers.dev hostname: Workers & Pages → jetsfix → Settings → Domains & Routes. */
-export const EMBED_HOST = "jetsfix.CHANGE-ME.workers.dev";
+/**
+ * This Worker's workers.dev hostname: `<Worker name>.<account subdomain>.workers.dev`.
+ * `workers_dev: true` in wrangler.jsonc keeps it enabled.
+ */
+export const EMBED_HOST = "jetsfix.marcusdarmstrong.workers.dev";
 
 /** postMessage type an embed document uses to report its height. */
 export const EMBED_HEIGHT_MESSAGE = "jetsfix:embed-height";
@@ -48,7 +51,7 @@ const LOCAL_EMBED_HOST = "127.0.0.1";
 /** Whether this request is for the embed host (where only embeds are served). */
 export function isEmbedHost(url: URL): boolean {
 	if (url.hostname === LOCAL_EMBED_HOST) return url.protocol === "http:";
-	return url.protocol === "https:" && url.hostname === EMBED_HOST && !EMBED_HOST.includes("CHANGE-ME");
+	return url.protocol === "https:" && url.hostname === EMBED_HOST;
 }
 
 /**
@@ -88,7 +91,6 @@ export function withoutCookies(response: Response): Response {
  */
 export function embedOriginFor(pageUrl: URL): string | null {
 	if (pageUrl.hostname === LOCAL_PAGE_HOST) return `http://${LOCAL_EMBED_HOST}:${pageUrl.port}`;
-	if (EMBED_HOST.includes("CHANGE-ME")) return null;
 	return SITE_ORIGINS.includes(pageUrl.origin) ? `https://${EMBED_HOST}` : null;
 }
 

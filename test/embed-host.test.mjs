@@ -14,7 +14,6 @@ import {
 } from "../src/utils/embed-host.ts";
 
 const u = (s) => new URL(s);
-const configured = !EMBED_HOST.includes("CHANGE-ME");
 
 test("the site's own hosts are never the embed host", () => {
 	for (const h of [
@@ -42,11 +41,11 @@ test("unknown hosts (PR previews) and 127.0.0.1 pages get no embed host", () => 
 	assert.equal(embedOriginFor(u("http://127.0.0.1:4321/p/")), null);
 });
 
-test("production sites frame from the embed host, once it's configured", () => {
+test("production sites frame from the embed host", () => {
 	for (const h of ["https://www.jetsfix.com/p/", "https://www.jetsfix-preview.com/p/", "https://preview.jetsfix.com/p/"]) {
-		assert.equal(embedOriginFor(u(h)), configured ? `https://${EMBED_HOST}` : null, h);
+		assert.equal(embedOriginFor(u(h)), `https://${EMBED_HOST}`, h);
 	}
-	assert.equal(isEmbedHost(u(`https://${EMBED_HOST}/html-block/p/k`)), configured);
+	assert.equal(isEmbedHost(u(`https://${EMBED_HOST}/html-block/p/k`)), true);
 	assert.equal(isEmbedHost(u(`http://${EMBED_HOST}/html-block/p/k`)), false);
 	assert.deepEqual(frameAncestorsFor(u(`https://${EMBED_HOST}/html-block/p/k`)), [
 		"https://www.jetsfix.com",
