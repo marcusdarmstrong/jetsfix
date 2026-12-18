@@ -34,6 +34,35 @@ const pageUrl = legacyPostUrl(slug);
 			s.setAttribute("data-timestamp", String(+new Date()));
 			(d.head || d.body).appendChild(s);
 		})();
+
+		// Disqus samples the page's background once, when the thread loads,
+		// and picks its light or dark styles from it. Reload the thread when
+		// the effective scheme changes (footer switcher, or the OS setting
+		// while the switcher is on "system"), or its text keeps the old
+		// scheme's colors on the new background.
+		(function () {
+			var root = document.documentElement;
+			var mq = window.matchMedia("(prefers-color-scheme: dark)");
+			function scheme() {
+				if (root.classList.contains("dark")) return "dark";
+				if (root.classList.contains("light")) return "light";
+				return mq.matches ? "dark" : "light";
+			}
+			var current = scheme();
+			function check() {
+				var next = scheme();
+				if (next === current) return;
+				current = next;
+				if (window.DISQUS) {
+					window.DISQUS.reset({ reload: true, config: window.disqus_config });
+				}
+			}
+			new MutationObserver(check).observe(root, {
+				attributes: true,
+				attributeFilter: ["class"],
+			});
+			mq.addEventListener("change", check);
+		})();
 	</script>
 	<noscript>
 		Please enable JavaScript to view the

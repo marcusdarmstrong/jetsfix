@@ -4,6 +4,7 @@ import { d1, r2 } from "@emdash-cms/cloudflare";
 import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins/cloudflare-email";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
+import { Features } from "lightningcss";
 
 export default defineConfig({
 	output: "server",
@@ -47,4 +48,18 @@ export default defineConfig({
 		},
 	],
 	devToolbar: { enabled: false },
+	vite: {
+		css: {
+			lightningcss: {
+				// Vite minifies production CSS with Lightning CSS. For targets
+				// without light-dark() it rewrites the tokens into
+				// --lightningcss-light/--lightningcss-dark variables that switch
+				// only on @media (prefers-color-scheme), so the footer theme
+				// switcher (which sets color-scheme via :root.light/.dark) did
+				// nothing. Keep light-dark() native: tokens.css already has an
+				// @supports fallback (light mode) for browsers without it.
+				exclude: Features.LightDark,
+			},
+		},
+	},
 });
