@@ -1,6 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 
 import { adsEnabled } from "./utils/ads";
+import { embedHostGate, isEmbedHost, withoutCookies } from "./utils/embed-host";
 import { ADS_PREVIEW, PREVIEW, canonicalRedirect, siteFor } from "./utils/hosts";
 
 /**
@@ -18,6 +19,12 @@ import { ADS_PREVIEW, PREVIEW, canonicalRedirect, siteFor } from "./utils/hosts"
  */
 export const onRequest = defineMiddleware(async (context, next) => {
 	const url = context.url;
+
+	// The embed host (src/utils/embed-host.ts) runs author scripts and
+	// serves only those documents. src/worker.ts enforces this first; this is
+	// the same check again for `astro dev`, which doesn't run that handler.
+	if (isEmbedHost(url)) return embedHostGate(url) ?? withoutCookies(await next());
+
 	const redirect = canonicalRedirect(url);
 	if (redirect) return context.redirect(redirect, 301);
 

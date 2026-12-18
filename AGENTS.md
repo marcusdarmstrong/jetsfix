@@ -13,6 +13,10 @@ runbook. Rules that override the generic template guidance below:
 - `htmlBlock`s whose HTML starts with `<div data-ghost-embed` are imported
   Ghost embeds (tweets, polls) and render unsanitized on purpose
   (`src/components/LegacyHtmlBlock.astro`).
+- Editor-authored HTML blocks with scripts are framed from the embed host,
+  this Worker's workers.dev hostname (`src/utils/embed-host.ts`, README
+  "HTML blocks with scripts"). It must stay a different site from
+  jetsfix.com and serve nothing but `/html-block/` documents.
 - Hosts live in `src/utils/hosts.ts`: production (`www.jetsfix.com`) and the
   noindexed preview (`www.jetsfix-preview.com`); bare domains and http 301
   to `https://www.<domain>` (`src/middleware.ts`).
